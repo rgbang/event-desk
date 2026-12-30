@@ -1,0 +1,5 @@
+[{"id": "calendar:E1", "event_id": "E1", "title": "Client AI Breakfast", "attendees": [
+  {"email": "THANDI@acme.example", "name": ""},
+  {"email": "james@northwind.example", "name": "James Reed"},
+  {"email": "lerato@fabrikam.example", "name": "Lerato Nkosi"},
+  {"email": "anele@contoso.example", "name": "Anele Dube"}]}]

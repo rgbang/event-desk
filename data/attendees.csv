@@ -1,0 +1,8 @@
+event_id,name,email,company,status,dietary,sources,flags
+E1,Thandi Mokoena,thandi@acme.example,Acme Ltd,attending,vegetarian,calendar:E1; email:M1,OK
+E1,James Reed,james@northwind.example,Northwind Traders,attending,,calendar:E1; email:M2,OK
+E1,Lerato Nkosi,lerato@fabrikam.example,Fabrikam,declined,,calendar:E1; email:M3,OK
+E1,Anele Dube,anele@contoso.example,Contoso Ltd,no reply,,calendar:E1,OK
+E1,Priya Shah,,,no reply,,email:M2,"missing email; company not verified; named by someone else, not confirmed"
+E1,Sam Botha,sam@unknownco.example,,attending,,email:M4,company not found
+E1,Nomsa Demo,nomsa.demo@microsoft.com,Microsoft,attending,,email:M5; web:wikidata.org/wiki/Q2283,OK

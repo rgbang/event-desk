@@ -1,0 +1,6 @@
+streamlit==1.69.0
+chromadb==1.5.9
+openai==3.76.1
+python-dotenv==1.2.5
+google-auth-oauthlib==1.6.0
+tokenizers<1  # version 1.0 removed a function that chromadb 1.5.9 calls
