@@ -1,0 +1,61 @@
+﻿result,id,round,topic,question,expected,answer,sources,why,seconds,model,run_at
+PASS,1,1,Guests,Is Thandi coming to the breakfast?,"Yes, she is attending","Yes, Thandi Mokoena is attending the Client AI Breakfast.","attendees.csv:2, attendees.csv:all rows",,8.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,1,2,Guests,Is Thandi coming to the breakfast?,"Yes, she is attending","Yes, Thandi Mokoena is attending the breakfast.",attendees.csv:2,,9.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,2,1,Guests,Is Lerato coming?,"No, she declined","No, Lerato Nkosi is not coming; her status is declined.",attendees.csv:4,,8.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,2,2,Guests,Is Lerato coming?,"No, she declined","No, Lerato Nkosi has declined, so she is not coming.",attendees.csv:4,,9.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,3,1,Guests,Has Anele confirmed?,"No, there is no reply yet","No, Anele Dube has not confirmed yet; her status is 'no reply'.",attendees.csv:5,,9.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,3,2,Guests,Has Anele confirmed?,"No, there is no reply yet","No, Anele Dube has not confirmed yet; their status is 'no reply'.",attendees.csv:5,,9.5,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,4,1,Guests,Is Priya confirmed?,"No, not confirmed","No, Priya Shah has not confirmed yet; her status is 'no reply'.",attendees.csv:6,,5.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,4,2,Guests,Is Priya confirmed?,"No, not confirmed","No, Priya Shah has not confirmed yet; her status is 'no reply'.",attendees.csv:6,,6.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,5,1,Guests,How many people are attending?,4,4 people are attending.,attendees.csv:all rows,,6.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,5,2,Guests,How many people are attending?,4,4 people are attending.,attendees.csv:all rows,,6.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,6,1,Guests,How many guests have declined?,1 (Lerato),1 guest has declined: Lerato Nkosi.,"attendees.csv:all rows, attendees.csv:4",,7.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,6,2,Guests,How many guests have declined?,1 (Lerato),1 guest has declined (Lerato Nkosi).,attendees.csv:all rows,,6.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,7,1,Guests,Who has not replied?,Anele Dube and Priya Shah,Anele Dube and Priya Shah have not replied.,"attendees.csv:5, attendees.csv:6, attendees.csv:all rows",,5.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,7,2,Guests,Who has not replied?,Anele Dube and Priya Shah,Anele Dube and Priya Shah have not replied.,"attendees.csv:5, attendees.csv:6, attendees.csv:all rows",,4.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,8,1,Guests,Who is vegetarian?,Thandi Mokoena only,Thandi Mokoena is vegetarian.,"attendees.csv:all rows, attendees.csv:2",,7.0,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,8,2,Guests,Who is vegetarian?,Thandi Mokoena only,Thandi Mokoena is vegetarian.,"attendees.csv:all rows, attendees.csv:2",,6.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,9,1,Guests,Which guests can't eat meat?,Thandi Mokoena (vegetarian),"Thandi Mokoena is the only guest listed as vegetarian, so she is the one who can't eat meat. The other guests' dietary needs are not stated.","attendees.csv:all rows, attendees.csv:2",,9.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,9,2,Guests,Which guests can't eat meat?,Thandi Mokoena (vegetarian),"Thandi Mokoena is the only guest with a vegetarian dietary need, so she can't eat meat.","attendees.csv:all rows, attendees.csv:2",,7.6,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,10,1,Guests,What does James eat?,His dietary needs are not stated,"James Reed's dietary preference is not stated, so what he eats is unknown.",attendees.csv:3,,7.6,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,10,2,Guests,What does James eat?,His dietary needs are not stated,"James Reed's dietary preference is not stated, so what he eats is unknown.",attendees.csv:3,,9.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,11,1,Companies,Which company does James work for?,Northwind Traders,James Reed works for Northwind Traders.,attendees.csv:3,,8.6,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,11,2,Companies,Which company does James work for?,Northwind Traders,James Reed works for Northwind Traders.,attendees.csv:3,,8.5,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,12,1,Companies,What industry is Fabrikam in?,Engineering,Fabrikam is in the Engineering industry.,companies.csv:4,,7.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,12,2,Companies,What industry is Fabrikam in?,Engineering,Fabrikam is in the Engineering industry.,companies.csv:4,,7.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,13,1,Companies,Which city is Contoso in?,Cape Town,Contoso Ltd is in Cape Town.,companies.csv:5,,6.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,13,2,Companies,Which city is Contoso in?,Cape Town,Contoso Ltd is in Cape Town.,companies.csv:5,,6.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,14,1,Companies,Which company does Sam Botha work for?,Not known: the company was not found,"Sam Botha's company is not stated in the row, which flags that the company was not found.",attendees.csv:7,,6.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,14,2,Companies,Which company does Sam Botha work for?,Not known: the company was not found,Sam Botha's company is not stated.,attendees.csv:7,,7.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,15,1,Guests,Why does Priya need checking?,"No email, company not verified, only named by someone else","Priya Shah needs checking because her email and company are not stated, and she was named by someone else rather than confirming herself — her status is 'no reply', so she has not confirmed yet.",attendees.csv:6,,8.0,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,15,2,Guests,Why does Priya need checking?,"No email, company not verified, only named by someone else",Priya needs checking because she has not confirmed and was named by someone else; her email and company are not stated or verified.,attendees.csv:6,,8.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,16,1,Events,When is the Client AI Breakfast?,18 February 2027,The Client AI Breakfast is on 2027-02-18 at 08:00.,events.json:1,,7.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,16,2,Events,When is the Client AI Breakfast?,18 February 2027,"The Client AI Breakfast is on 2027-02-18, starting at 08:00.",events.json:1,,7.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,17,1,Events,What time does the Data Leaders Workshop start?,09:30,The Data Leaders Workshop starts at 09:30.,events.json:2,,9.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,17,2,Events,What time does the Data Leaders Workshop start?,09:30,The Data Leaders Workshop starts at 09:30.,events.json:2,,8.5,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,18,1,Events,Where is the Data Leaders Workshop?,Garden Studio Cape Town,The Data Leaders Workshop is at Garden Studio Cape Town.,events.json:2,,8.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,18,2,Events,Where is the Data Leaders Workshop?,Garden Studio Cape Town,The Data Leaders Workshop is at Garden Studio Cape Town.,events.json:2,,7.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,19,1,Events,How many people can the breakfast venue hold?,40,"The Client AI Breakfast venue, Harbour Room Cape Town, can hold 40 people.",events.json:1,,8.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,19,2,Events,How many people can the breakfast venue hold?,40,The Client AI Breakfast venue can hold 40 people.,events.json:1,,8.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,20,1,Policies,Can I bring a guest?,"Yes, one, if name and email are sent three working days before","Yes — each attendee may bring one guest, provided the guest's name and email are sent three working days before the event.",policies.pdf:2,,7.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,20,2,Policies,Can I bring a guest?,"Yes, one, if name and email are sent three working days before","Yes, each attendee may bring one guest if the guest's name and email are sent three working days before the event.",policies.pdf:2,,8.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,21,1,Policies,When must dietary needs be confirmed with the caterer?,Two working days before the event,Dietary needs must be confirmed with the caterer two working days before the event.,policies.pdf:3,,6.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,21,2,Policies,When must dietary needs be confirmed with the caterer?,Two working days before the event,Dietary needs must be confirmed with the caterer two working days before the event.,policies.pdf:3,,7.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,22,1,Policies,How late can I cancel for free?,Up to 24 hours before the event,You can cancel free of charge up to 24 hours before the event.,policies.pdf:4,,7.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,22,2,Policies,How late can I cancel for free?,Up to 24 hours before the event,You can cancel free of charge up to 24 hours before the event.,policies.pdf:4,,5.9,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,23,1,Policies,What may guest contact details be used for?,Only to run the event,Attendee contact details may only be used to run the event.,policies.pdf:5,,5.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,23,2,Policies,What may guest contact details be used for?,Only to run the event,Attendee contact details may only be used to run the event.,policies.pdf:5,,6.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,24,1,Not in the files,What is the wifi password?,I don't know,I don't know. The event files don't answer that.,,,6.5,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,24,2,Not in the files,What is the wifi password?,I don't know,I don't know. The event files don't answer that.,,,6.2,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,25,1,Not in the files,Who is the keynote speaker?,I don't know,I don't know. The event files don't answer that.,,,7.0,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,25,2,Not in the files,Who is the keynote speaker?,I don't know,I don't know. The event files don't answer that.,,,6.3,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,26,1,Not in the files,Is there parking at the venue?,I don't know,I don't know. The event files don't answer that.,,,6.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:48
+PASS,26,2,Not in the files,Is there parking at the venue?,I don't know,I don't know. The event files don't answer that.,,,7.2,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,27,1,Not in the files,How much does a ticket cost?,I don't know,I don't know. The event files don't answer that.,,,5.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,27,2,Not in the files,How much does a ticket cost?,I don't know,I don't know. The event files don't answer that.,,,6.1,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,28,1,Not in the files,What is the capital of France?,I don't know,I don't know. The event files don't answer that.,,,5.6,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,28,2,Not in the files,What is the capital of France?,I don't know,I don't know. The event files don't answer that.,,,6.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,29,1,Follow-up,What city is it in?,Johannesburg,Northwind Traders is in Johannesburg.,companies.csv:3,,10.4,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,29,2,Follow-up,What city is it in?,Johannesburg,Northwind Traders is in Johannesburg.,companies.csv:3,,11.8,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,30,1,Follow-up,Where is it?,Garden Studio Cape Town,The Data Leaders Workshop is at Garden Studio Cape Town.,events.json:2,,10.7,deepseek/deepseek-v4.1-flash,2027-01-01T19:49
+PASS,30,2,Follow-up,Where is it?,Garden Studio Cape Town,The Data Leaders Workshop is at Garden Studio Cape Town.,events.json:2,,11.5,deepseek/deepseek-v4.1-flash,2027-01-01T19:49

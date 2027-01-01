@@ -5,6 +5,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from event_desk.agent import TOOLS, Desk, ScriptedModel, run
+from event_desk.checks import clean_and_verify, explain
 
 
 def build(tmp_path, broken=None):
@@ -122,3 +123,101 @@ def test_invented_details_are_flagged(tmp_path):
     flags = [p for p in desk.people if p["name"] == "Zola Ghost"][0]["flags"]
     assert "name not found in its source" in flags
     assert "email not found in its source" in flags
+
+
+INVITED = ("Anele Dube", "anele@contoso.example")
+
+
+def check_one(clicked=None, claimed="no reply", body=None):
+    """One invited guest: what they clicked, what the AI claimed and what their own email says."""
+    name, email = INVITED
+    calendar = [{"id": "calendar:E1", "attendees": [
+        {"email": email, "name": name, **({"clicked": clicked} if clicked else {})}]}]
+    emails = [{"id": "email:M1", "from": email, "subject": "", "body": body}] if body else []
+    record = {"name": name, "email": email, "status": claimed, "sources": ["calendar:E1"]}
+    person, = clean_and_verify([record], calendar, emails, {"contoso.example": "Contoso Ltd"})
+    return person["status"], person["flags"], explain([person], 1)
+
+
+@pytest.mark.parametrize("clicked, claimed, body, status, flag", [
+    ("yes", "no reply", None, "attending", None),
+    ("no", "no reply", None, "declined", None),
+    ("maybe", "no reply", None, "no reply", "they clicked Maybe on the invite"),
+    ("yes", "declined", None, "attending", "'declined' corrected: they clicked Yes on the invite"),
+    ("yes", "attending", "I will be there", "attending", None),
+    ("maybe", "attending", "I will be there", "attending", None),
+    ("yes", "declined", "I can't make it", "declined", "they clicked Yes on the invite, but the email was read as declined"),
+    ("yes", "no reply", "What time is it?", "attending", "they replied, but the reply was not used")])
+def test_a_click_on_the_invite_counts(clicked, claimed, body, status, flag):
+    found, flags, checks = check_one(clicked, claimed, body)
+    assert (found, flags) == (status, [flag] if flag else [])
+    assert not flag or any(flag in row["Result"] for row in checks)  # every flag is explained
+
+
+NO, YES = "their email may say no, please read it", "their email may say yes, please read it"
+
+
+@pytest.mark.parametrize("claimed, body, flag", [
+    ("attending", "Sorry, I can\u2019t make it this time", NO),
+    ("attending", "Unfortunately I won't be able to come", NO),
+    ("attending", "I am unable to attend.", NO),
+    ("declined", "Yes please, I will be there", YES),
+    ("declined", "Count me in", YES),
+    ("declined", "Sorry, I can't make it", None),
+    ("attending", "I'll be there, I can't wait! I can't eat nuts.", None),
+    ("attending", "Sorry for the late reply. Yes, count me in.", None),
+    ("attending", "Yes!\n\nOn Mon, 4 Jan 2027, Events wrote:\n> Tell us if you can't make it", None)])
+def test_a_misread_email_is_flagged(claimed, body, flag):
+    status, flags, checks = check_one(None, claimed, body)
+    assert (status, flags) == (claimed, [flag] if flag else [])
+    assert not flag or any(flag in row["Result"] for row in checks)
+
+
+EARLY, LATE = "2026-12-01T08:00:00+00:00", "2026-12-09T08:00:00+00:00"
+COMING, NOT_COMING = "Yes, I will be there.", "Sorry, I can't make it any more."
+NEWEST, UNDATED = "they sent 2 emails, the newest answer counts", "they sent 2 emails and a date is missing, please read them"
+
+
+def two_emails(first, second, *claims, dates=(EARLY, LATE)):
+    """One guest, two emails of their own. Gmail lists the newest first, so the order here is reversed."""
+    name, email = INVITED
+    calendar = [{"id": "calendar:E1", "attendees": [{"email": email, "name": name}]}]
+    emails = [{"id": f"email:M{n}", "from": email, "date": date, "subject": "", "body": body}
+              for n, date, body in ((2, dates[1], second), (1, dates[0], first))]
+    records = [{"name": name, "email": email, "status": status, "dietary": diet, "sources": ["calendar:E1", *ids]}
+               for status, diet, *ids in claims]
+    person, = clean_and_verify(records, calendar, emails, {"contoso.example": "Contoso Ltd"})
+    assert all(any(f in row["Result"] for row in explain([person], 1)) for f in person["flags"])
+    return person
+
+
+@pytest.mark.parametrize("first, second, claimed, flags", [
+    (COMING, NOT_COMING, "declined", [NEWEST]),
+    (NOT_COMING, COMING, "attending", [NEWEST]),
+    (COMING, NOT_COMING, "attending", [NEWEST, NO]),  # the AI used the old email
+    (NOT_COMING, COMING, "declined", [NEWEST, YES]),
+    (COMING, "Where do I park?", "attending", [NEWEST]),  # a question does not undo the yes
+    (NOT_COMING, "Please send me the slides.", "attending", [NEWEST, NO])])
+def test_the_newest_answer_counts(first, second, claimed, flags):
+    person = two_emails(first, second, (claimed, "", "email:M1", "email:M2"))
+    assert (person["status"], person["flags"]) == (claimed, flags)
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_two_rows_for_one_guest_keep_the_newest_email(order):
+    claims = [("attending", "", "email:M1"), ("declined", "", "email:M2")][::order]
+    person = two_emails(COMING, NOT_COMING, *claims)
+    assert (person["status"], person["flags"][-1]) == ("declined", NEWEST)
+    assert "sources disagree about attendance" not in person["flags"]
+
+
+@pytest.mark.parametrize("order", [1, -1])
+def test_the_newest_dietary_need_is_kept(order):
+    claims = [("attending", "vegetarian", "email:M1"), ("attending", "vegan", "email:M2")][::order]
+    assert two_emails("Yes. Vegetarian.", "Yes. Vegan now.", *claims)["dietary"] == "vegan"
+
+
+def test_without_dates_nothing_is_guessed():
+    claims = ("attending", "", "email:M1"), ("declined", "", "email:M2")
+    assert UNDATED in two_emails(COMING, NOT_COMING, *claims, dates=("", LATE))["flags"]
+    assert "sources disagree about attendance" in two_emails(COMING, NOT_COMING, *claims, dates=("", ""))["flags"]

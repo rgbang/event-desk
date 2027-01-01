@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from event_desk import llm, web
+from event_desk import chat, llm, web
 
 MICROSOFT = [
     {"query": {"search": [{"title": "Q1"}, {"title": "Q2283"}]}},
@@ -19,6 +19,12 @@ def no_real_key(monkeypatch, tmp_path):
     """Tests must never use the real key or spend money."""
     monkeypatch.setattr(llm, "ENV_FILE", tmp_path / ".env")
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def no_real_google(monkeypatch, tmp_path):
+    """The chat page must never open the real Google account in a test."""
+    monkeypatch.setattr(chat, "TOKEN_FILE", tmp_path / "token.json")
 
 
 @pytest.fixture(autouse=True)

@@ -1,5 +1,0 @@
-policy_id,topic,rule
-P1,Bringing a guest,Each attendee may bring one guest if the guest's name and email are sent three working days before the event.
-P2,Dietary needs,Dietary needs must be confirmed with the caterer two working days before the event.
-P3,Cancellation,Attendees may cancel free of charge up to 24 hours before the event.
-P4,Privacy,Attendee contact details may only be used to run the event.

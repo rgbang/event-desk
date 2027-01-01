@@ -77,6 +77,14 @@ def test_what_setup_adds_is_read_back_the_same(google):
     assert [[e[k] for k in keep] for e in g.read_emails()] == [[e[k] for k in keep] for e in sample("emails")]
 
 
+def test_clicks_on_the_invite_are_read(google):
+    g.setup(google)
+    guests = google.events[0]["attendees"]
+    for guest, answer in zip(guests, ("accepted", "declined", "tentative", "needsAction")):
+        guest["responseStatus"] = answer
+    assert [a.get("clicked") for a in g.read_calendar()[0]["attendees"]] == ["yes", "no", "maybe", None]
+
+
 def test_setup_sends_nothing_and_is_safe_twice(google):
     g.setup(google)
     g.setup(google)
@@ -133,3 +141,8 @@ def test_not_connected_and_expired_say_what_to_do(monkeypatch, tmp_path):
     monkeypatch.setattr(g.Credentials, "refresh", expired)
     with pytest.raises(PermissionError, match="expired"):
         g.read_session()
+
+
+def test_the_arrival_time_is_gmails_own():
+    assert g.arrived({"internalDate": "1798704000000"}) == "2026-12-31T08:00:00+00:00"
+    assert g.arrived({}) == ""

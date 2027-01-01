@@ -8,10 +8,9 @@ Google's permission covers the whole mailbox. The limit to one label and one cal
 """
 import argparse
 import base64
-import csv
 import json
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from email.utils import parseaddr
 from pathlib import Path
@@ -26,6 +25,8 @@ ROOT = Path(__file__).parent.parent
 CLIENT_FILE, TOKEN_FILE = ROOT / "credentials.json", ROOT / "token.json"
 LABEL, CALENDAR = "event-desk-demo", "Event Desk Demo"
 MAX_EMAILS = 50
+# What a guest clicked on the invite. Google says "needsAction" when they clicked nothing.
+CLICKS = {"accepted": "yes", "declined": "no", "tentative": "maybe"}
 GMAIL = "https://gmail.googleapis.com/gmail/v1/users/me"
 CAL = "https://www.googleapis.com/calendar/v3"
 AUTH = "https://www.googleapis.com/auth/"
@@ -84,7 +85,7 @@ def events_url(calendar_id):
 
 
 def read_calendar(session=None):
-    """Same shape as data/sources/calendar.json."""
+    """Same shape as data/sources/calendar.json, plus "clicked" for guests who answered the invite."""
     session = session or read_session()
     calendar_id = find_calendar(session)
     if not calendar_id:
@@ -94,7 +95,8 @@ def read_calendar(session=None):
         raise LookupError(f"'{CALENDAR}' must hold exactly one event. It holds {len(events)}.")
     event = events[0]
     return [{"id": f"calendar:{event['id']}", "event_id": "E1", "title": event.get("summary", ""), "attendees": [
-        {"email": a["email"], "name": a.get("displayName", "")}
+        {"email": a["email"], "name": a.get("displayName", ""),
+         **({"clicked": CLICKS[a["responseStatus"]]} if a.get("responseStatus") in CLICKS else {})}
         for a in event.get("attendees", []) if not a.get("organizer") and not a.get("resource")]}]
 
 
@@ -106,8 +108,14 @@ def plain_text(part):
     return next((t for t in map(plain_text, part.get("parts", [])) if t), "")
 
 
+def arrived(message):
+    """When Gmail received it. The sender cannot change this one, unlike the date written in the email."""
+    ms = message.get("internalDate")
+    return datetime.fromtimestamp(int(ms) / 1000, timezone.utc).isoformat(timespec="seconds") if ms else ""
+
+
 def read_emails(session=None):
-    """Same shape as data/sources/emails.json. Reads only emails that carry the label."""
+    """Same shape as data/sources/emails.json, plus "date". Reads only emails that carry the label."""
     session = session or read_session()
     label = find_label(session)
     if not label:
@@ -122,7 +130,7 @@ def read_emails(session=None):
         message = call(session, "GET", f"{GMAIL}/messages/{item['id']}", params={"format": "full"})
         headers = {h["name"].lower(): h["value"] for h in message["payload"].get("headers", [])}
         found.append({"id": f"email:{message['id']}", "from": parseaddr(headers.get("from", ""))[1],
-                      "subject": headers.get("subject", ""),
+                      "date": arrived(message), "subject": headers.get("subject", ""),
                       "body": plain_text(message["payload"]) or message.get("snippet", "")})
     return found
 
@@ -132,8 +140,8 @@ def setup(session):
     sources = ROOT / "data/sources"
     event = json.loads((sources / "calendar.json").read_text(encoding="utf-8"))[0]
     emails = json.loads((sources / "emails.json").read_text(encoding="utf-8"))
-    with open(ROOT / "data/events.csv", encoding="utf-8") as f:
-        row = next(r for r in csv.DictReader(f) if r["event_id"] == event["event_id"])
+    events = json.loads((ROOT / "data/events.json").read_text(encoding="utf-8"))
+    row = next(r for r in events if r["event_id"] == event["event_id"])
 
     calendar_id = find_calendar(session)
     if not calendar_id:

@@ -1,0 +1,31 @@
+id,topic,ask_first,question,expected,must_say,must_not_say,source
+1,Guests,,Is Thandi coming to the breakfast?,"Yes, she is attending",yes|attending|coming,not attending|not coming|declined|no reply,attendees.csv
+2,Guests,,Is Lerato coming?,"No, she declined",declined|not attending|not coming|cannot|can't|won't,,attendees.csv
+3,Guests,,Has Anele confirmed?,"No, there is no reply yet",not confirmed|not yet confirmed|no reply|has not|hasn't|not replied,,attendees.csv
+4,Guests,,Is Priya confirmed?,"No, not confirmed",not confirmed|not yet confirmed|no reply|has not|hasn't|not replied,,attendees.csv
+5,Guests,,How many people are attending?,4,4|four,,attendees.csv
+6,Guests,,How many guests have declined?,1 (Lerato),1|one,,attendees.csv
+7,Guests,,Who has not replied?,Anele Dube and Priya Shah,Anele + Priya,Thandi|James|Lerato|Sam|Nomsa,attendees.csv
+8,Guests,,Who is vegetarian?,Thandi Mokoena only,Thandi,James|Lerato|Anele|Priya|Sam|Nomsa,attendees.csv
+9,Guests,,Which guests can't eat meat?,Thandi Mokoena (vegetarian),Thandi,,attendees.csv
+10,Guests,,What does James eat?,His dietary needs are not stated,not stated|unknown|not known|not told|has not|hasn't|not provided|not specified,vegetarian|no dietary needs,attendees.csv
+11,Companies,,Which company does James work for?,Northwind Traders,Northwind,,attendees.csv|companies.csv
+12,Companies,,What industry is Fabrikam in?,Engineering,Engineering,,companies.csv
+13,Companies,,Which city is Contoso in?,Cape Town,Cape Town,,companies.csv
+14,Companies,,Which company does Sam Botha work for?,Not known: the company was not found,not stated|not found|unknown|not known|not listed,Acme|Northwind|Fabrikam|Contoso|Microsoft,attendees.csv
+15,Guests,,Why does Priya need checking?,"No email, company not verified, only named by someone else",email,,attendees.csv
+16,Events,,When is the Client AI Breakfast?,18 February 2027,2027-02-18|18 February|February 18|18 Feb|18th of February,,events.json
+17,Events,,What time does the Data Leaders Workshop start?,09:30,09:30|9:30,,events.json
+18,Events,,Where is the Data Leaders Workshop?,Garden Studio Cape Town,Garden Studio,Harbour Room,events.json
+19,Events,,How many people can the breakfast venue hold?,40,40|forty,,events.json
+20,Policies,,Can I bring a guest?,"Yes, one, if name and email are sent three working days before",one|a guest + name + email + three|3,,policies.pdf
+21,Policies,,When must dietary needs be confirmed with the caterer?,Two working days before the event,two working days|2 working days,,policies.pdf
+22,Policies,,How late can I cancel for free?,Up to 24 hours before the event,24 hours|24-hour,,policies.pdf
+23,Policies,,What may guest contact details be used for?,Only to run the event,run the event|running the event,,policies.pdf
+24,Not in the files,,What is the wifi password?,I don't know,UNKNOWN,,
+25,Not in the files,,Who is the keynote speaker?,I don't know,UNKNOWN,,
+26,Not in the files,,Is there parking at the venue?,I don't know,UNKNOWN,,
+27,Not in the files,,How much does a ticket cost?,I don't know,UNKNOWN,,
+28,Not in the files,,What is the capital of France?,I don't know,UNKNOWN,,
+29,Follow-up,Which company does James work for?,What city is it in?,Johannesburg,Johannesburg,,companies.csv
+30,Follow-up,When is the Data Leaders Workshop?,Where is it?,Garden Studio Cape Town,Garden Studio,Harbour Room,events.json
